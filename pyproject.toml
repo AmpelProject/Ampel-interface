@@ -27,13 +27,13 @@ platformdirs = "^4.2.2"
 rich = "*"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^9.1.1"
+pytest = "^9.2.0"
 pytest-cov = "^7.1.0"
-mypy = "^2.4.0"
+mypy = "^2.4.1"
 types-PyYAML = "^6.0.12"
 types-setuptools = "^65.3.0"
-pytest-mock = "^3.16.0"
-pymongo = "^4.18.2"
+pytest-mock = "^3.17.0"
+pymongo = "^4.20.2"
 
 [build-system]
 requires = ["poetry-core>=1.0.0", "setuptools>=40.8.0"]
