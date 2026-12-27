@@ -4,8 +4,7 @@
     "github>AmpelProject/renovate-config//regexManagers/githubActionsVersions"
   ],
   "baseBranchPatterns": [
-    "master",
-    "v0.8.x"
+    "master"
   ],
   "packageRules": [
     {
