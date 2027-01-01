@@ -35,3 +35,16 @@ def test_hash():
     """AmpelAlert should be hashable"""
     alert = AmpelAlert(id=0, stock="stockystock", datapoints=[{"id": 0}])
     assert hash(alert) != hash(deepcopy(alert)), "hash is not the same after deepcopy"
+
+
+def test_single_dict_filter():
+    """A single filter dict is accepted by the alert query helpers."""
+    alert = AmpelAlert(
+        id=0,
+        stock=0,
+        datapoints=[{"value": 1}, {"value": 2}],
+    )
+    assert alert.get_values(
+        "value",
+        {"attribute": "value", "operator": "==", "value": 1},
+    ) == [1]

@@ -46,7 +46,7 @@ class AmpelAlert:
 
 	def get_values(self,
 		key: str,
-		filters: None | Sequence[JDict] = None
+		filters: None | JDict | Sequence[JDict] = None
 	) -> list[Any]:
 		"""
 		Example:
@@ -59,7 +59,7 @@ class AmpelAlert:
 
 	def get_tuples(self,
 		key1: str, key2: str,
-		filters: None | Sequence[JDict] = None
+		filters: None | JDict | Sequence[JDict] = None
 	) -> list[tuple[Any, Any]]:
 		"""
 		Example::
@@ -75,7 +75,7 @@ class AmpelAlert:
 
 	def get_ntuples(self,
 		params: list[str],
-		filters: None | Sequence[JDict] = None
+		filters: None | JDict | Sequence[JDict] = None
 	) -> list[tuple]:
 		"""
 		Example:
@@ -95,15 +95,17 @@ class AmpelAlert:
 
 	def apply_filter(self,
 		dicts: Sequence[JDict],
-		filters: Sequence[JDict]
+		filters: JDict | Sequence[JDict]
 	) -> Sequence[JDict]:
 
 		if isinstance(filters, dict):
-			filters = [filters]
-		elif filters is None or not isinstance(filters, list | tuple):
+			normalized_filters: Sequence[JDict] = [filters]
+		elif isinstance(filters, list | tuple):
+			normalized_filters = filters
+		else:
 			raise ValueError("Parameter 'filters' must be a dict or a sequence of dicts")
 
-		for f in filters:
+		for f in normalized_filters:
 			attr = f['attribute']
 			op = f['operator']
 			if op == 'exists':
